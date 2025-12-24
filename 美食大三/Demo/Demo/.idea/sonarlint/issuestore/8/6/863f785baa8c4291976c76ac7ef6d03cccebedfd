@@ -1,0 +1,13 @@
+
+^
+java:S4488"HReplace "@RequestMapping(method = RequestMethod.GET)" with "@GetMapping"(Ú­Ç†
+e
+java:S4488""JReplace "@RequestMapping(method = RequestMethod.POST)" with "@PostMapping"(Ãèïûÿÿÿÿ
+T
+java:S1135 "2Complete the task associated to this TODO comment.(Å†³üÿÿÿÿ8˜Èí…°3
+U
+java:S2441)":Make "User" serializable or don't store it in the session.(£™Õàûÿÿÿÿ
+O
+java:S1135*"2Complete the task associated to this TODO comment.(«¶Í¦8¸ø‚†°3
+c
+java:S44886"HReplace "@RequestMapping(method = RequestMethod.GET)" with "@GetMapping"(ïşÒÊûÿÿÿÿ

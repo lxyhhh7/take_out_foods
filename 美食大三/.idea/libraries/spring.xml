@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="spring">
+    <CLASSES>
+      <root url="file://$PROJECT_DIR$/Demo/Demo/target/demo-1.0-SNAPSHOT/WEB-INF/lib/spring" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+    <jarDirectory url="file://$PROJECT_DIR$/Demo/Demo/target/demo-1.0-SNAPSHOT/WEB-INF/lib/spring" recursive="false" />
+  </library>
+</component>

@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="protobuf-java-3.21.9">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/Demo/Demo/target/demo-1.0-SNAPSHOT/WEB-INF/lib/protobuf-java-3.21.9.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

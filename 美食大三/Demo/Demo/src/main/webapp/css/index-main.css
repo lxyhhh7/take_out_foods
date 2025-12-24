@@ -1,0 +1,220 @@
+/* 原有index.jsp的内联样式提取到这里 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+    background: #faf8f5;
+    background-image:
+            radial-gradient(#f0e6d2 1px, transparent 1px),
+            radial-gradient(#f0e6d2 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+}
+
+.header {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 50%, #a93226 100%);
+    color: white;
+    padding: 25px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    font-family: 'Playfair Display', 'Georgia', serif;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-info span {
+    font-size: 15px;
+    font-weight: 300;
+}
+
+.btn {
+    padding: 8px 20px;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.page-title {
+    font-size: 36px;
+    color: #2c3e50;
+    margin-bottom: 40px;
+    text-align: center;
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.page-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(135deg, #e74c3c, #f39c12);
+    border-radius: 3px;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    border: 1px solid #f0e6d2;
+}
+
+.food-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* 美食卡片顶部装饰条 */
+.food-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #e74c3c, #f39c12);
+    opacity: 0.8;
+}
+
+.food-content {
+    padding: 25px;
+}
+
+.food-title {
+    font-size: 22px;
+    color: #2c3e50;
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-family: 'Playfair Display', 'Georgia', serif;
+    line-height: 1.3;
+}
+
+.food-info {
+    color: #7f8c8d;
+    margin-bottom: 8px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.food-info strong {
+    color: #34495e;
+    font-weight: 500;
+    min-width: 70px;
+    display: inline-block;
+}
+
+.food-price {
+    color: #e74c3c;
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 15px;
+    text-align: right;
+    font-family: 'Playfair Display', 'Georgia', serif;
+    position: relative;
+}
+
+.food-price::before {
+    content: '¥';
+    font-size: 18px;
+    vertical-align: top;
+}
+
+.food-description {
+    color: #7f8c8d;
+    font-size: 14px;
+    margin-top: 15px;
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    padding-top: 15px;
+    border-top: 1px dashed #f0e6d2;
+}
+
+.empty-message {
+    text-align: center;
+    color: #95a5a6;
+    font-size: 18px;
+    padding: 60px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    grid-column: 1 / -1;
+    font-style: italic;
+}
+
+.food-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #f8f4e9;
+}
+
+.food-badge {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}

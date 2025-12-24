@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.niit.demo.mapper.RecipeMapper">
+
+    <resultMap id="RecipeResultMap" type="com.niit.demo.pojo.Recipe">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="ingredients" property="ingredients"/>
+        <result column="steps" property="steps"/>
+        <result column="cooking_time" property="cookingTime"/>
+        <result column="difficulty" property="difficulty"/>
+        <result column="category_id" property="categoryId"/>  <!-- 注意：这里是category_id -->
+        <result column="prep_time" property="prepTime"/>  <!-- 这个字段数据库没有 -->
+        <result column="servings" property="servings"/>  <!-- 这个字段数据库也没有 -->
+        <result column="image_url" property="imageUrl"/>
+        <result column="author_id" property="authorId"/>
+        <result column="view_count" property="viewCount"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+
+        <!-- 如果需要关联查询分类名称，可以这样做 -->
+        <!-- <association property="category" javaType="com.niit.demo.pojo.Category">
+            <id column="category_id" property="id"/>
+            <result column="category_name" property="name"/>
+        </association> -->
+    </resultMap>
+
+    <!-- 查询所有菜谱 -->
+    <select id="findAll" resultMap="RecipeResultMap">
+        SELECT
+            id, title, description, ingredients, steps, cooking_time,
+            difficulty, category_id, image_url, author_id, view_count,
+            create_time, update_time
+        FROM book_demo.recipes
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据ID查询菜谱 -->
+    <select id="findById" parameterType="int" resultMap="RecipeResultMap">
+        SELECT
+            id, title, description, ingredients, steps, cooking_time,
+            difficulty, category_id, image_url, author_id, view_count,
+            create_time, update_time
+        FROM book_demo.recipes
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据关键词搜索菜谱 -->
+    <select id="searchByKeyword" parameterType="string" resultMap="RecipeResultMap">
+        SELECT
+            id, title, description, ingredients, steps, cooking_time,
+            difficulty, category_id, image_url, author_id, view_count,
+            create_time, update_time
+        FROM book_demo.recipes
+        WHERE title LIKE CONCAT('%', #{keyword}, '%')
+           OR description LIKE CONCAT('%', #{keyword}, '%')
+           OR ingredients LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据分类ID查询菜谱 -->
+    <select id="findByCategory" parameterType="int" resultMap="RecipeResultMap">
+        SELECT
+            id, title, description, ingredients, steps, cooking_time,
+            difficulty, category_id, image_url, author_id, view_count,
+            create_time, update_time
+        FROM book_demo.recipes
+        WHERE category_id = #{categoryId}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 查询热门的菜谱（按浏览数） -->
+    <select id="findHotRecipes" parameterType="int" resultMap="RecipeResultMap">
+        SELECT
+            id, title, description, ingredients, steps, cooking_time,
+            difficulty, category_id, image_url, author_id, view_count,
+            create_time, update_time
+        FROM book_demo.recipes
+        ORDER BY view_count DESC
+            LIMIT #{limit}
+    </select>
+
+    <!-- 分页查询菜谱 -->
+    <select id="findByPage" resultMap="RecipeResultMap">
+        SELECT
+            id, title, description, ingredients, steps, cooking_time,
+            difficulty, category_id, image_url, author_id, view_count,
+            create_time, update_time
+        FROM book_demo.recipes
+        ORDER BY create_time DESC
+            LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <!-- 统计总数 -->
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM book_demo.recipes
+    </select>
+
+    <!-- 插入菜谱 -->
+    <insert id="insert" parameterType="com.niit.demo.pojo.Recipe"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO book_demo.recipes
+        (title, description, ingredients, steps, cooking_time,
+         difficulty, category_id, image_url, author_id, view_count)
+        VALUES
+            (#{title}, #{description}, #{ingredients}, #{steps}, #{cookingTime},
+             #{difficulty}, #{categoryId}, #{imageUrl}, #{authorId}, #{viewCount})
+    </insert>
+
+    <!-- 更新菜谱 -->
+    <update id="update" parameterType="com.niit.demo.pojo.Recipe">
+        UPDATE book_demo.recipes
+        SET title = #{title},
+            description = #{description},
+            ingredients = #{ingredients},
+            steps = #{steps},
+            cooking_time = #{cookingTime},
+            difficulty = #{difficulty},
+            category_id = #{categoryId},
+            image_url = #{imageUrl},
+            author_id = #{authorId},
+            view_count = #{viewCount}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除菜谱 -->
+    <delete id="deleteById" parameterType="int">
+        DELETE FROM book_demo.recipes WHERE id = #{id}
+    </delete>
+
+    <!-- 增加浏览数 -->
+    <update id="incrementViewCount">
+        UPDATE book_demo.recipes
+        SET view_count = view_count + 1
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据难度级别查询 -->
+    <select id="findByDifficulty" parameterType="string" resultMap="RecipeResultMap">
+        SELECT
+            id, title, description, ingredients, steps, cooking_time,
+            difficulty, category_id, image_url, author_id, view_count,
+            create_time, update_time
+        FROM book_demo.recipes
+        WHERE difficulty = #{difficulty}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据烹饪时间范围查询 -->
+    <select id="findByCookingTimeRange" resultMap="RecipeResultMap">
+        SELECT
+            id, title, description, ingredients, steps, cooking_time,
+            difficulty, category_id, image_url, author_id, view_count,
+            create_time, update_time
+        FROM book_demo.recipes
+        WHERE cooking_time BETWEEN #{minTime} AND #{maxTime}
+        ORDER BY cooking_time ASC
+    </select>
+
+    <!-- 查询热门菜谱 -->
+    <select id="findPopular" resultMap="RecipeResultMap">
+        SELECT
+            id, title, description, ingredients, steps, cooking_time,
+            difficulty, category_id, image_url, author_id, view_count,
+            create_time, update_time
+        FROM book_demo.recipes
+        ORDER BY view_count DESC
+            LIMIT #{limit}
+    </select>
+
+    <!-- 更新浏览数 -->
+    <update id="updateViewCount">
+        UPDATE book_demo.recipes
+        SET view_count = view_count + 1
+        WHERE id = #{id}
+    </update>
+</mapper>

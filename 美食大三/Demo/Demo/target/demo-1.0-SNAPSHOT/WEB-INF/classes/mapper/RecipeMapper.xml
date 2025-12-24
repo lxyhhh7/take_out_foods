@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.niit.demo.mapper.RecipeMapper">
+
+    <resultMap id="RecipeResultMap" type="com.niit.demo.pojo.Recipe">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="ingredients" property="ingredients"/>
+        <result column="steps" property="steps"/>
+        <result column="cooking_time" property="cookingTime"/>  <!-- 注意这里 -->
+        <!-- 以下字段如果数据库有就保留，没有就删除 -->
+        <result column="category" property="category"/>
+        <result column="difficulty" property="difficulty"/>
+        <result column="prep_time" property="prepTime"/>
+        <result column="servings" property="servings"/>
+        <result column="image_url" property="imageUrl"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, title, description, ingredients, steps, cooking_time
+        <!-- 如果数据库还有其他字段，请加上 -->
+        <if test="true">
+            , category, difficulty, prep_time, servings, image_url, create_time
+        </if>
+    </sql>
+
+    <!-- 查询所有菜谱 -->
+    <select id="findAll" resultMap="RecipeResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM book_demo.recipes
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据ID查询菜谱 -->
+    <select id="findById" parameterType="int" resultMap="RecipeResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM book_demo.recipes
+        WHERE id = #{id}
+    </select>
+
+    <!-- 如果数据库有其他字段，添加相应查询 -->
+    <!--
+    <select id="findByCategory" parameterType="string" resultMap="RecipeResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM book_demo.recipes
+        WHERE category = #{category}
+        ORDER BY create_time DESC
+    </select>
+    -->
+
+</mapper>

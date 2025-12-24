@@ -1,0 +1,671 @@
+
+
+/* ===== CSS重置和基础样式 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 重置Bootstrap可能冲突的样式 */
+.btn:not([class*="btn-"]),
+.index4-btn-explore,
+.index4-btn-order,
+.btn-login,
+.nav-link,
+.navbar-brand,
+.navbar-toggler {
+    all: unset;
+    box-sizing: border-box;
+}
+
+/* ===== 全局样式 ===== */
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+    background: #faf8f5;
+    background-image:
+            radial-gradient(#f0e6d2 1px, transparent 1px),
+            radial-gradient(#f0e6d2 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* ===== 导航栏样式 - 修复Bootstrap冲突 ===== */
+.navbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    padding: 15px 0 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.navbar.scrolled {
+    padding: 12px 0 !important;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2) !important;
+    backdrop-filter: blur(10px) !important;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%) !important;
+}
+
+.navbar-brand {
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+    font-family: 'Playfair Display', 'Georgia', serif !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3) !important;
+    background: linear-gradient(45deg, #fff, #f0f0f0) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+.navbar-nav .nav-link {
+    color: white !important;
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    padding: 8px 16px !important;
+    border-radius: 25px !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+    overflow: hidden !important;
+    margin: 0 5px !important;
+}
+
+.navbar-nav .nav-link::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent) !important;
+    transition: left 0.5s ease !important;
+}
+
+.navbar-nav .nav-link:hover::before {
+    left: 100% !important;
+}
+
+.navbar-nav .nav-link:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1) !important;
+}
+
+.navbar-nav .nav-link.active {
+    background: rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2) !important;
+}
+
+/* ===== 轮播图样式 - 修复冲突 ===== */
+.carousel-container {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 1200px !important;
+    height: 400px !important;
+    margin: 30px auto !important;
+    overflow: hidden !important;
+    border-radius: 15px !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    display: block !important;
+    visibility: visible !important;
+}
+
+.carousel {
+    display: flex !important;
+    transition: transform 0.6s ease-in-out !important;
+    height: 100% !important;
+    width: 100% !important;
+}
+
+.carousel-group {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 20px !important;
+}
+
+.carousel-item {
+    flex: 0 0 calc(20% - 16px) !important;
+    margin: 0 8px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    cursor: pointer !important;
+    transition: transform 0.3s ease !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    background: white !important;
+    padding: 10px !important;
+}
+
+.carousel-item img {
+    width: 100% !important;
+    height: 120px !important;
+    object-fit: cover !important;
+    border-radius: 8px !important;
+    transition: transform 0.3s ease !important;
+}
+
+.carousel-item:hover img {
+    transform: scale(1.1) !important;
+}
+
+.carousel-item:hover {
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3) !important;
+    transform: translateY(-5px) !important;
+}
+
+.carousel-button {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    border: none !important;
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 50% !important;
+    font-size: 1.5rem !important;
+    cursor: pointer !important;
+    z-index: 10 !important;
+    backdrop-filter: blur(10px) !important;
+    transition: all 0.3s ease !important;
+}
+
+.carousel-button:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    transform: translateY(-50%) scale(1.1) !important;
+}
+
+.prev {
+    left: 15px !important;
+}
+
+.next {
+    right: 15px !important;
+}
+
+.indicators {
+    position: absolute !important;
+    bottom: 15px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    display: flex !important;
+    gap: 10px !important;
+}
+
+.indicator {
+    width: 12px !important;
+    height: 12px !important;
+    background: rgba(255, 255, 255, 0.4) !important;
+    border-radius: 50% !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+.indicator.active {
+    background: white !important;
+    transform: scale(1.3) !important;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5) !important;
+}
+
+/* ===== 特色板块样式 ===== */
+.sidebar {
+    background: white !important;
+    border-radius: 15px !important;
+    padding: 25px !important;
+    margin-bottom: 30px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    border: none !important;
+    height: 100% !important;
+}
+
+.sidebar:hover {
+    transform: translateY(-10px) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+}
+
+.sidebar.popular {
+    border-top: 5px solid #ff6b6b !important;
+}
+
+.sidebar.ingredients {
+    border-top: 5px solid #4ecdc4 !important;
+}
+
+.sidebar.new-section {
+    border-top: 5px solid #45b7d1 !important;
+}
+
+.sidebar h3 {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 20px !important;
+    color: #2c3e50 !important;
+    text-align: center !important;
+    font-family: 'Playfair Display', 'Georgia', serif !important;
+}
+
+.sidebar ul {
+    list-style: none !important;
+    padding: 0 !important;
+}
+
+.sidebar li {
+    margin-bottom: 12px !important;
+    padding: 8px 0 !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+}
+
+.sidebar li:last-child {
+    border-bottom: none !important;
+}
+
+.sidebar li a {
+    color: #5d6d7e !important;
+    text-decoration: none !important;
+    font-size: 1.1rem !important;
+    transition: all 0.3s ease !important;
+    display: block !important;
+    padding: 8px 15px !important;
+    border-radius: 8px !important;
+}
+
+.sidebar li a:hover {
+    color: #667eea !important;
+    background: rgba(102, 126, 234, 0.1) !important;
+    transform: translateX(5px) !important;
+}
+
+/* ===== 美食分类导航 ===== */
+.food-categories {
+    background: white !important;
+    border-radius: 15px !important;
+    padding: 30px !important;
+    margin: 40px 0 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+.food-categories h3 {
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    margin-bottom: 30px !important;
+    color: #2c3e50 !important;
+    font-family: 'Playfair Display', 'Georgia', serif !important;
+}
+
+.category-tabs {
+    display: flex !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin-bottom: 30px !important;
+}
+
+.category-item {
+    padding: 12px 25px !important;
+    background: #f8f9fa !important;
+    color: #5d6d7e !important;
+    text-decoration: none !important;
+    border-radius: 25px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    border: 2px solid transparent !important;
+}
+
+.category-item:hover,
+.category-item.active {
+    background: linear-gradient(45deg, #667eea, #764ba2) !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3) !important;
+}
+
+.category-content {
+    display: none !important;
+    animation: fadeIn 0.5s ease !important;
+}
+
+.category-content.active {
+    display: block !important;
+}
+
+/* ===== 食谱卡片样式 ===== */
+.recipe-card {
+    background: white !important;
+    border: none !important;
+    border-radius: 15px !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    margin-bottom: 30px !important;
+    height: 100% !important;
+}
+
+.recipe-card:hover {
+    transform: translateY(-10px) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2) !important;
+}
+
+.card-img-top {
+    height: 200px !important;
+    object-fit: cover !important;
+    width: 100% !important;
+    transition: transform 0.6s ease !important;
+}
+
+.recipe-card:hover .card-img-top {
+    transform: scale(1.1) !important;
+}
+
+.card-body {
+    padding: 20px !important;
+    text-align: center !important;
+}
+
+.card-title {
+    font-size: 1.3rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 15px !important;
+    color: #2c3e50 !important;
+    font-family: 'Playfair Display', 'Georgia', serif !important;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #667eea, #764ba2) !important;
+    border: none !important;
+    border-radius: 25px !important;
+    padding: 10px 25px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4) !important;
+}
+
+/* ===== 按钮样式修复 ===== */
+.btn-outline-light {
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    color: white !important;
+    background: transparent !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    transform: translateY(-1px) !important;
+}
+
+.btn-light {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24) !important;
+    border: none !important;
+    color: white !important;
+}
+
+/* ===== 表单样式修复 ===== */
+.form-control {
+    border-radius: 10px !important;
+    border: 2px solid #e9ecef !important;
+    padding: 12px 15px !important;
+    transition: all 0.3s ease !important;
+}
+
+.form-control:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25) !important;
+}
+
+/* ===== 动画效果 ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ===== 响应式设计 ===== */
+@media (max-width: 768px) {
+    .navbar-nav .nav-link {
+        margin: 5px 0 !important;
+        text-align: center !important;
+    }
+
+    .carousel-container {
+        height: 300px !important;
+        margin: 20px auto !important;
+    }
+
+    .carousel-item {
+        flex: 0 0 calc(33.333% - 16px) !important;
+    }
+
+    .carousel-item img {
+        height: 80px !important;
+    }
+
+    .category-tabs {
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    .category-item {
+        width: 100% !important;
+        text-align: center !important;
+        margin-bottom: 10px !important;
+    }
+
+    .sidebar {
+        margin-bottom: 20px !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 1.4rem !important;
+    }
+
+    .carousel-container {
+        height: 250px !important;
+    }
+
+    .carousel-item {
+        flex: 0 0 calc(50% - 16px) !important;
+    }
+
+    .food-categories {
+        padding: 20px !important;
+    }
+
+    .food-categories h3 {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* ===== 工具类 ===== */
+.text-center { text-align: center !important; }
+.mt-20 { margin-top: 20px !important; }
+.mb-20 { margin-bottom: 20px !important; }
+.hidden { display: none !important; }
+.visible { display: block !important; }
+
+/* 确保所有交互元素都有合适的光标 */
+button, a, [role="button"], [tabindex]:not([tabindex="-1"]) {
+    cursor: pointer !important;
+}
+
+/* 平滑滚动 */
+html {
+
+    scroll-behavior: smooth !important;
+}
+
+
+/* ===== 修复分类导航点击切换功能 ===== */
+
+/* 1. 修复分类内容显示控制 - 让JavaScript可以控制显示 */
+.category-content {
+    display: none !important; /* 默认隐藏 */
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* 激活状态由JavaScript控制 */
+.category-content.active {
+    display: block !important; /* 激活时显示 */
+}
+
+/* 2. 确保第一个分类默认显示 */
+#chinese-food-content {
+    display: block !important;
+}
+
+/* 3. 修复分类标签的点击功能 */
+.category-item {
+    cursor: pointer !important;
+    display: inline-block !important;
+    padding: 12px 25px !important;
+    background: #f8f9fa !important;
+    color: #5d6d7e !important;
+    text-decoration: none !important;
+    border-radius: 25px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    border: 2px solid transparent !important;
+    margin: 5px !important;
+}
+
+.category-item:hover,
+.category-item.active {
+    background: linear-gradient(45deg, #667eea, #764ba2) !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3) !important;
+}
+
+/* 4. 修复分类导航容器 */
+.food-categories {
+    display: block !important;
+    background: white !important;
+    border-radius: 15px !important;
+    padding: 30px !important;
+    margin: 40px 0 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* 5. 修复分类标签容器 */
+.category-tabs {
+    display: flex !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin-bottom: 30px !important;
+}
+
+/* 6. 修复标题 */
+.food-categories h3 {
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    margin-bottom: 30px !important;
+    color: #2c3e50 !important;
+    font-family: 'Playfair Display', 'Georgia', serif !important;
+}
+
+/* ===== 分类导航精确修复 ===== */
+
+/* 1. 移除冲突的display规则，让JavaScript可以控制 */
+.category-content {
+    display: none; /* 不要用!important，让JavaScript可以控制 */
+    animation: fadeIn 0.5s ease;
+}
+
+/* 2. 通过active类控制显示 */
+.category-content.active {
+    display: block;
+}
+
+/* 3. 确保第一个分类默认显示 */
+#chinese-food-content.category-content {
+    display: block;
+}
+
+/* 4. 修复分类标签激活状态 */
+.category-item.active {
+    background: linear-gradient(45deg, #667eea, #764ba2) !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3) !important;
+}
+
+/* 5. 确保JavaScript添加的style能覆盖CSS */
+.category-content[style*="display: block"] {
+    display: block !important;
+}
+
+.category-content[style*="display: none"] {
+    display: none !important;
+}
+
+
+/* ===== 分类导航强力修复 ===== */
+
+/* 方法1: 通过data属性控制显示 */
+.category-content[data-active="true"] {
+    display: block !important;
+}
+
+.category-content:not([data-active="true"]) {
+    display: none !important;
+}
+
+/* 方法2: 通过内联style强制优先级 */
+.category-content[style*="display: block"] {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+.category-content[style*="display: none"] {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* 方法3: 通过自定义属性控制 */
+.category-content.show {
+    display: block !important;
+}
+
+.category-content.hide {
+    display: none !important;
+}

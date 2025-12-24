@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.niit.demo.mapper.FoodMapper">
+
+    <resultMap id="FoodResultMap" type="com.niit.demo.pojo.Food">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="author" property="author"/>
+        <result column="isbn" property="isbn"/>
+        <result column="publisher" property="publisher"/>
+        <result column="publish_date" property="publishDate"/>
+        <result column="price" property="price"/>
+        <result column="description" property="description"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <!-- 查询所有食物 -->
+    <select id="findAll" resultMap="FoodResultMap">
+        SELECT * FROM food ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据ID查询食物 -->
+    <select id="findById" parameterType="int" resultMap="FoodResultMap">
+        SELECT * FROM food WHERE id = #{id}
+    </select>
+
+    <!-- 根据关键词搜索食物 -->
+    <select id="searchByKeyword" parameterType="string" resultMap="FoodResultMap">
+        SELECT * FROM food
+        WHERE
+            title LIKE #{keyword}
+           OR author LIKE #{keyword}
+           OR publisher LIKE #{keyword}
+           OR description LIKE #{keyword}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 获取热门食物（按创建时间排序，您可以改为按浏览量等） -->
+    <select id="findPopular" parameterType="int" resultMap="FoodResultMap">
+        SELECT * FROM food
+        ORDER BY create_time DESC
+            LIMIT #{limit}
+    </select>
+
+</mapper>

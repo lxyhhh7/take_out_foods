@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="spring-webmvc-5.3.21">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/Demo/Demo/target/demo-1.0-SNAPSHOT/WEB-INF/lib/spring-webmvc-5.3.21.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

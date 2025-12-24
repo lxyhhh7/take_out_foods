@@ -1,0 +1,31 @@
+
+j
+:src/main/java/com/niit/demo/controller/UserController.java,9\6\969eae9e36a58d7437e7000d26d6584e9b38bc71
+7
+pom.xml,4\4\442292b8a7efeabbe4cc176709b833b1792140ec
+Z
+*src/main/java/com/niit/demo/pojo/Book.java,f\1\f1ff6b8dfcd1d9e91c02a7fc7994d96030e9ec5d
+b
+2src/main/java/com/niit/demo/mapper/BookMapper.java,c\5\c574f62231fecb6d044e20226f6cece8e6ace97a
+\
+,src/main/webapp/WEB-INF/views/userDetail.jsp,8\2\8299aa81f5b6c5c53c7d708a71eb3eadf92b3474
+J
+src/main/webapp/index.html,1\3\1337d72a3b1928dba82aa5210f5cdc0e88ce895b
+O
+src/main/webapp/WEB-INF/web.xml,2\e\2e22b6edd746fa3dc40ad7276c87c8d87d72a392
+W
+'src/main/webapp/WEB-INF/views/login.jsp,e\e\ee67263bb367b7874b96d07d6d2eafce3e2c273f
+d
+4src/main/java/com/niit/demo/service/UserService.java,c\a\caa0efed6db3b612e7ec530ba27e068b4d322670
+m
+=src/main/java/com/niit/demo/service/impl/UserServiceImpl.java,4\f\4febde035978af14ebe7686abc65ddaab7c17061
+b
+2src/main/java/com/niit/demo/mapper/UserMapper.java,c\9\c9bf784c62fbfd04e73549a1446551e5c5c83130
+k
+;src/main/java/com/niit/demo/controller/LoginController.java,8\6\863f785baa8c4291976c76ac7ef6d03cccebedfd
+k
+;src/main/java/com/niit/demo/controller/IndexController.java,8\c\8c07590917087fa2f604af41a05e9f1eea2dd6be
+W
+'src/main/webapp/WEB-INF/views/index.jsp,3\0\305b3bb8194d08e1e32b17ac5f1d53c1cf0118c1
+9
+	README.md,8\e\8ec9a00bfd09b3190ac6b22251dbb1aa95a0579d
