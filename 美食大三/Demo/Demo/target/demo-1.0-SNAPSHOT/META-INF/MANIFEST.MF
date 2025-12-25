@@ -1,5 +1,5 @@
 Manifest-Version: 1.0
 Created-By: IntelliJ IDEA
-Built-By: 李炳辉biubiu
-Build-Jdk: Oracle OpenJDK 1.8.0_371
+Built-By: lxy
+Build-Jdk: Oracle OpenJDK 21.0.5
 

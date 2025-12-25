@@ -144,7 +144,6 @@ function initNavigation() {
  * INDEX4轮播图功能
  */
 const Index4Carousel = {
-    currentSlide: 0,
     totalSlides: 3,
     autoPlayInterval: null,
     autoPlayDelay: 5000,
@@ -747,3 +746,383 @@ function deepClone(obj) {
 }
 
 console.log('美食网站脚本加载完成');
+
+
+/**
+ * 新添加功能lxy
+ * 异步搜索烹饪课程
+ * @param {String} keyword 搜索关键词
+ * @param {String} level 难度筛选（可选）
+ */
+function searchCookingClasses(keyword = '', level = '') {
+    // 显示加载中
+    const loading = document.getElementById('loading');
+    const resultContainer = document.getElementById('searchResult');
+    loading.style.display = 'block';
+    resultContainer.innerHTML = '';
+
+    // 拼接请求参数
+    const params = new URLSearchParams();
+    if (keyword) params.append('keyword', keyword);
+    // 如果是按难度搜索，切换请求地址
+    const url = level
+        ? `/api/cookingClasses/level?level=${level}`
+        : `/api/cookingClasses/search?${params.toString()}`;
+
+    // 发送 Ajax 请求
+    fetch(url, {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    })
+        .then(response => {
+            if (!response.ok) throw new Error('请求失败');
+            return response.json();
+        })
+        .then(data => {
+            // 隐藏加载中
+            loading.style.display = 'none';
+            // 渲染搜索结果
+            renderClassList(data);
+        })
+        .catch(error => {
+            loading.style.display = 'none';
+            resultContainer.innerHTML = `<div class="error">搜索失败：${error.message}</div>`;
+            console.error('搜索出错：', error);
+        });
+}
+
+/**
+ * 渲染烹饪课程列表
+ * @param {Array} classList 课程列表数据
+ */
+function renderClassList(classList) {
+    const container = document.getElementById('searchResult');
+    if (classList.length === 0) {
+        container.innerHTML = '<div class="empty">未找到相关课程</div>';
+        return;
+    }
+
+    // 拼接课程卡片 HTML
+    let html = '';
+    classList.forEach(cls => {
+        html += `
+            <div class="food-card cooking-class-card">
+                <img src="${cls.imageUrl || 'default.jpg'}" alt="${cls.title}" class="card-img">
+                <div class="card-content">
+                    <h3>${cls.title}</h3>
+                    <p>难度：${cls.level}</p>
+                    <p>时长：${cls.duration || 0} 分钟</p>
+                    <p>价格：¥${cls.price || 0.00}</p>
+                    <p class="desc">${cls.description || '暂无描述'}</p>
+                </div>
+            </div>
+        `;
+    });
+    container.innerHTML = html;
+
+    // 重新初始化卡片动画
+    initCardAnimations();
+}
+
+// 页面加载完成后绑定搜索事件
+document.addEventListener('DOMContentLoaded', function() {
+    // 搜索按钮点击事件
+    const searchBtn = document.getElementById('searchBtn');
+    const searchInput = document.getElementById('searchInput');
+    const levelSelect = document.getElementById('levelSelect');
+
+    searchBtn.addEventListener('click', function() {
+        const keyword = searchInput.value.trim();
+        searchCookingClasses(keyword);
+    });
+
+    // 输入框回车触发搜索
+    searchInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            const keyword = searchInput.value.trim();
+            searchCookingClasses(keyword);
+        }
+    });
+
+    // 难度筛选下拉框变化事件
+    levelSelect.addEventListener('change', function() {
+        const level = this.value;
+        const keyword = searchInput.value.trim();
+        searchCookingClasses(keyword, level);
+    });
+});
+/**
+ * 你的原有节流函数（保留）
+ */
+function throttle(func, limit) {
+    let inThrottle;
+    return function() {
+        const args = arguments;
+        const context = this;
+        if (!inThrottle) {
+            func.apply(context, args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    };
+}
+
+/**
+ * 新增：Ajax 搜索核心函数（节流处理，避免重复请求）
+ */
+const ajaxSearch = throttle(function(keyword) {
+    const loading = document.getElementById('searchLoading');
+    const resultContainer = document.getElementById('searchResultContainer');
+
+    // 显示加载中
+    loading.style.display = 'block';
+    resultContainer.innerHTML = '';
+
+    // 发送 Ajax 请求（适配你的项目路径）
+    fetch(`${pageContext.request.contextPath}/search?keyword=${encodeURIComponent(keyword)}&isAjax=true`, {
+        method: 'GET',
+        headers: {
+            'Accept': 'application/json'
+        }
+    })
+        .then(response => {
+            if (!response.ok) throw new Error('搜索失败，请重试');
+            return response.json();
+        })
+        .then(data => {
+            loading.style.display = 'none';
+            // 渲染搜索结果（复用你的卡片动画）
+            renderSearchResult(data);
+        })
+        .catch(error => {
+            loading.style.display = 'none';
+            resultContainer.innerHTML = `<div class="col-12 text-danger">${error.message}</div>`;
+            console.error('搜索出错：', error);
+        });
+}, 500); // 500ms 节流，避免频繁请求
+
+/**
+ * 新增：渲染搜索结果（适配你的卡片样式）
+ */
+function renderSearchResult(data) {
+    const container = document.getElementById('searchResultContainer');
+    const { classes, products, keyword } = data;
+
+    // 无结果时提示
+    if (classes.length === 0 && products.length === 0) {
+        container.innerHTML = `<div class="col-12 text-light">未找到「${keyword}」相关内容</div>`;
+        return;
+    }
+
+    // 拼接结果 HTML（复用你的 food-card 样式）
+    let html = '';
+
+    // 渲染烹饪课程
+    if (classes.length > 0) {
+        html += `<div class="col-12 mb-3"><h5 class="text-light">烹饪课程</h5></div>`;
+        classes.forEach(cls => {
+            html += `
+                <div class="col-md-4 mb-3">
+                    <div class="food-card card bg-dark text-light h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">${cls.title}</h5>
+                            <p class="card-text">难度：${cls.level}</p>
+                            <p class="card-text">时长：${cls.duration || '未知'} 分钟</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    // 渲染商品
+    if (products.length > 0) {
+        html += `<div class="col-12 mb-3"><h5 class="text-light">商品</h5></div>`;
+        products.forEach(product => {
+            html += `
+                <div class="col-md-4 mb-3">
+                    <div class="food-card card bg-dark text-light h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">${product.name}</h5>
+                            <p class="card-text">价格：¥${product.price}</p>
+                            <p class="card-text">库存：${product.stock}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    container.innerHTML = html;
+
+    // 重新初始化你的卡片动画
+    initCardAnimations();
+}
+
+/**
+ * 新增：页面加载后绑定事件（阻止 form 同步提交）
+ */
+document.addEventListener('DOMContentLoaded', function() {
+    const searchForm = document.getElementById('searchForm');
+    const searchInput = document.getElementById('searchKeyword');
+
+    // 阻止 form 同步提交，改为 Ajax
+    searchForm.addEventListener('submit', function(e) {
+        e.preventDefault(); // 阻止页面刷新
+        const keyword = searchInput.value.trim();
+        if (keyword) {
+            ajaxSearch(keyword); // 触发 Ajax 搜索
+        }
+    });
+
+    // 可选：输入框回车也触发（兼容原有体验）
+    searchInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            const keyword = this.value.trim();
+            if (keyword) ajaxSearch(keyword);
+        }
+    });
+});
+
+/**
+ * 你的原有卡片动画函数（保留）
+ */
+function initCardAnimations() {
+    const foodCards = document.querySelectorAll('.food-card');
+    foodCards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+        animateElement(card, 'fadeIn');
+
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-8px) scale(1.02)';
+            this.style.boxShadow = '0 12px 30px rgba(0, 0, 0, 0.15)';
+        });
+
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+            this.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.08)';
+        });
+    });
+}
+
+/**
+ * 你的原有 animateElement 函数（补充，避免报错）
+ */
+function animateElement(element, animation) {
+    element.style.opacity = '0';
+    element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    setTimeout(() => {
+        element.style.opacity = '1';
+    }, 100);
+}
+
+/**
+ * 你的原有轮播函数（保留）
+ */
+function goToSlide(index) {
+    const carousel = document.getElementById('carousel');
+    const indicators = document.querySelectorAll('.indicator');
+    const totalSlides = document.querySelectorAll('.carousel-group').length;
+
+    if (!carousel) return;
+
+    currentSlide = index;
+    carousel.style.transform = `translateX(-${index * 100}%)`;
+
+    indicators.forEach((indicator, i) => {
+        indicator.classList.toggle('active', i === currentSlide);
+    });
+}
+// 等待页面DOM加载完成
+document.addEventListener('DOMContentLoaded', function() {
+    // 搜索表单提交事件
+    const searchForm = document.getElementById('searchForm');
+    if (searchForm) { // 确保表单存在
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // 阻止默认提交
+            const keyword = document.getElementById('searchInput').value.trim();
+            if (!keyword) return;
+
+            // 显示加载中，隐藏其他区域
+            document.getElementById('searchLoading').style.display = 'block';
+            document.getElementById('searchResultContainer').style.display = 'none';
+            document.getElementById('noResult').style.display = 'none';
+
+            // 发起Ajax请求（路径根据项目实际上下文修改，例如项目上下文为/demo）
+            fetch(`/demo/search?keyword=${encodeURIComponent(keyword)}&isAjax=true`, {
+                method: 'GET',
+                headers: { 'Accept': 'application/json' }
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error('请求失败');
+                    return response.json();
+                })
+                .then(data => {
+                    // 隐藏加载中
+                    document.getElementById('searchLoading').style.display = 'none';
+
+                    // 处理结果（根据后端返回的data结构调整）
+                    const classes = data.classes || [];
+                    const products = data.products || [];
+                    const total = classes.length + products.length;
+
+                    if (total === 0) {
+                        // 显示无结果提示
+                        document.getElementById('noResultText').textContent = `未找到「${keyword}」相关内容`;
+                        document.getElementById('noResult').style.display = 'block';
+                    } else {
+                        // 渲染结果
+                        document.getElementById('resultTitle').textContent = `找到 ${total} 条相关内容`;
+                        const resultContent = document.getElementById('resultContent');
+                        resultContent.innerHTML = '';
+
+                        // 渲染课程卡片
+                        classes.forEach(cls => {
+                            resultContent.innerHTML += `
+                            <div class="col-md-4 mb-4">
+                                <div class="card food-card h-100">
+                                    <img src="${cls.imageUrl}" class="card-img-top" alt="${cls.title}">
+                                    <div class="card-body">
+                                        <h5 class="card-title">${cls.title}</h5>
+                                        <p class="card-text">${cls.description.substring(0, 50)}...</p>
+                                        <p class="card-text"><small class="text-muted">难度：${cls.level} | 时长：${cls.duration}分钟</small></p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        });
+
+                        // 渲染商品卡片
+                        products.forEach(product => {
+                            resultContent.innerHTML += `
+                            <div class="col-md-4 mb-4">
+                                <div class="card food-card h-100">
+                                    <img src="${product.imageUrl}" class="card-img-top" alt="${product.name}">
+                                    <div class="card-body">
+                                        <h5 class="card-title">${product.name}</h5>
+                                        <p class="card-text">${product.description.substring(0, 50)}...</p>
+                                        <p class="card-text text-danger">¥${product.price}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        });
+
+                        // 显示结果容器
+                        document.getElementById('searchResultContainer').style.display = 'block';
+                        // 重新初始化卡片动画（如果需要）
+                        initCardAnimations();
+                    }
+                })
+                .catch(error => {
+                    console.error('搜索错误：', error);
+                    document.getElementById('searchLoading').style.display = 'none';
+                    document.getElementById('noResultText').textContent = '搜索失败，请稍后重试';
+                    document.getElementById('noResult').style.display = 'block';
+                });
+        });
+    }
+});

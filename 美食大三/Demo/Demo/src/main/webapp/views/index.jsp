@@ -7,7 +7,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>美食家</title>
+    <!-- 引入 jQuery（必须在 Bootstrap 之前） -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
 
+    <!-- 引入 Bootstrap 的 JS 文件（在 jQuery 之后） -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.bundle.min.js"></script>
     <!-- 本地资源引入 -->
     <script src="${pageContext.request.contextPath}/js/script3.js"></script>
     <link href="${pageContext.request.contextPath}/css/bootstrap.min.css" rel="stylesheet">
@@ -55,11 +59,15 @@
 
             <!-- 搜索框 -->
             <form class="d-flex me-3" action="${pageContext.request.contextPath}/search" method="get">
-                <input class="form-control me-2" type="search" name="keyword" placeholder="搜索食谱、菜谱、商品..." aria-label="Search" required>
+                <input id="searchKeyword" class="form-control me-2" type="search" name="keyword" placeholder="搜索食谱、菜谱、商品..." aria-label="Search" required>
                 <button class="btn btn-outline-light" type="submit">搜索</button>
             </form>
-
+            <!-- 新增：搜索结果展示区（放在搜索框下方，保留 Bootstrap 布局） -->
+            <div id="searchResultContainer" class="mt-3 row"></div>
+            <!-- 新增：加载中提示 -->
+            <div id="searchLoading" class="mt-2 text-light" style="display: none;">正在搜索...</div>
             <!-- 用户信息区域 -->
+
             <div class="user-info">
                 <c:choose>
                     <c:when test="${not empty sessionScope.user}">

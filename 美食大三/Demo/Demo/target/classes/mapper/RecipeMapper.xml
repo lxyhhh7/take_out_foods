@@ -158,4 +158,21 @@
         ORDER BY cooking_time ASC
     </select>
 
+    <!-- 查询热门菜谱 -->
+    <select id="findPopular" resultMap="RecipeResultMap">
+        SELECT
+            id, title, description, ingredients, steps, cooking_time,
+            difficulty, category_id, image_url, author_id, view_count,
+            create_time, update_time
+        FROM book_demo.recipes
+        ORDER BY view_count DESC
+            LIMIT #{limit}
+    </select>
+
+    <!-- 更新浏览数 -->
+    <update id="updateViewCount">
+        UPDATE book_demo.recipes
+        SET view_count = view_count + 1
+        WHERE id = #{id}
+    </update>
 </mapper>

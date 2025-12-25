@@ -124,7 +124,6 @@
         SET stock = stock - #{quantity}
         WHERE id = #{id} AND stock >= #{quantity}
     </update>
-
     <!-- 更新销量 -->
     <update id="updateSalesCount">
         UPDATE book_demo.products

@@ -1,0 +1,2 @@
+script3.js p147 currentSlide=0,删了
+p1039 添加内容//等待页面DOM加载完成
